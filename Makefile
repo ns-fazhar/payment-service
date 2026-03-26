@@ -16,12 +16,12 @@ test:
 # Run SRE operability check (always pulls latest from central repo)
 sre-check:
 	@echo "🔍 Running SRE operability check..."
-	@curl -fsSL https://raw.githubusercontent.com/fazhar/sre-standards/main/generated/check-operability.sh | bash
+	@curl -fsSL https://raw.githubusercontent.com/ns-fazhar/sre-standards/main/generated/check-operability.sh | bash
 
 # Check if SRE standards version is current
 sre-check-version:
 	@echo "Checking SRE standards version..."
-	@REMOTE_VERSION=$$(curl -fsSL https://raw.githubusercontent.com/fazhar/sre-standards/main/VERSION 2>/dev/null || echo "unknown"); \
+	@REMOTE_VERSION=$$(curl -fsSL https://raw.githubusercontent.com/ns-fazhar/sre-standards/main/VERSION 2>/dev/null || echo "unknown"); \
 	LOCAL_VERSION=$$(cat .sre-version 2>/dev/null || echo "unknown"); \
 	echo "Local version: $$LOCAL_VERSION"; \
 	echo "Remote version: $$REMOTE_VERSION"; \
@@ -35,14 +35,14 @@ sre-check-version:
 # Update .sre-version to latest
 sre-sync:
 	@echo "🔄 Syncing to latest SRE standards..."
-	@REMOTE_VERSION=$$(curl -fsSL https://raw.githubusercontent.com/fazhar/sre-standards/main/VERSION 2>/dev/null); \
+	@REMOTE_VERSION=$$(curl -fsSL https://raw.githubusercontent.com/ns-fazhar/sre-standards/main/VERSION 2>/dev/null); \
 	echo "$$REMOTE_VERSION" > .sre-version; \
 	echo "✅ Updated to version $$REMOTE_VERSION"
 
 # Install SRE skills for Claude (one-time setup)
 sre-install-skills:
 	@echo "📦 Installing SRE skills for Claude..."
-	@curl -fsSL https://raw.githubusercontent.com/fazhar/sre-standards/main/install.sh | bash
+	@curl -fsSL https://raw.githubusercontent.com/ns-fazhar/sre-standards/main/install.sh | bash
 
 # Help
 help:

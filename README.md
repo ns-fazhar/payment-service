@@ -11,7 +11,7 @@ This service:
 
 ## SRE Standards Integration
 
-This service uses the central [sre-standards](https://github.com/fazhar/sre-standards) repository for automated checks.
+This service uses the central [sre-standards](https://github.com/ns-fazhar/sre-standards) repository for automated checks.
 
 ### Automated Checks (GitHub Actions)
 
@@ -148,7 +148,7 @@ git push
 
 ## SRE Standards
 
-This service follows [sre-standards](https://github.com/fazhar/sre-standards) v2.1.0.
+This service follows [sre-standards](https://github.com/ns-fazhar/sre-standards) v2.1.0.
 
 For SRE teams: All checks are defined in the central repo. Update once, all services get it.
 

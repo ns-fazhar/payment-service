@@ -11,7 +11,7 @@ jobs:
     name: SRE Operability Check
     # This uses the reusable workflow from central sre-standards repo
     # ☝️ No need to copy/maintain scripts - always uses latest from central repo
-    uses: fazhar/sre-standards/.github/workflows/sre-checks-reusable.yml@main
+    uses: ns-fazhar/sre-standards/.github/workflows/sre-checks-reusable.yml@main
     with:
       # Set to true to block PR merges on failures
       fail_on_issues: false
