@@ -59,6 +59,28 @@ def get_payment(payment_id):
         return jsonify({"error": "Failed to retrieve payment"}), 500
 
 
+@app.route('/api/payment/<payment_id>/refund', methods=['POST'])
+def refund_payment(payment_id):
+    """
+    Refund a payment
+
+    NEW FEATURE: Process refunds through payment gateway
+    """
+    data = request.get_json()
+    refund_amount = data.get('amount')
+
+    try:
+        # ❌ ISSUE: No timeout parameter (SRE check should catch this!)
+        response = requests.post(
+            f'https://payment-gateway.example.com/refund/{payment_id}',
+            json={'amount': refund_amount}
+        )
+        return jsonify(response.json()), response.status_code
+    except Exception as e:
+        logger.error(f"Refund failed: {str(e)}")
+        return jsonify({"error": "Refund processing failed"}), 500
+
+
 @app.route('/api/user/<user_id>')
 def get_user(user_id):
     """Get user details"""
