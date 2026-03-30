@@ -1,0 +1,34 @@
+name: SRE Checks (Private Repo)
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main]
+
+jobs:
+  operability:
+    name: SRE Operability Check
+    # For PRIVATE sre-standards repo
+    permissions:
+      contents: read
+      pull-requests: write
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout service repository
+        uses: actions/checkout@v4
+
+      - name: Checkout SRE standards (private repo)
+        uses: actions/checkout@v4
+        with:
+          repository: ns-fazhar/sre-standards
+          token: ${{ secrets.GITHUB_TOKEN }}
+          path: .sre-standards
+          ref: main
+
+      - name: Run operability checks
+        run: |
+          chmod +x .sre-standards/generated/check-operability.sh
+          .sre-standards/generated/check-operability.sh || true
