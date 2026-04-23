@@ -11,25 +11,46 @@ This service:
 
 ## SRE Standards Integration
 
-This service uses the central [sre-standards](https://github.com/ns-fazhar/sre-standards) repository for automated checks.
+This service uses the central [sre-standards](https://github.com/ns-fazhar/sre-standards) repository for automated Top 5 checks.
 
 ### Automated Checks (GitHub Actions)
 
-Every PR automatically runs SRE operability checks:
-- ✅ Checks run on every PR
-- 💬 Results posted as PR comment
+Every PR automatically runs **4 types of checks**:
+
+1. **🔧 SRE Checks (Reliability & Resilience)** - All PRs, entire codebase
+   - HTTP timeouts, circuit breakers, resource leaks, retries, health endpoints
+
+2. **⚙️ Operability** - All PRs, entire codebase
+   - No hardcoded secrets, graceful shutdown, Dockerfile, config validation
+
+3. **📊 Observability** - All PRs, entire codebase  
+   - Prometheus metrics, SUMO logging, duration tracking, request IDs
+
+4. **🚀 NPI (New Product Introduction)** - Feature branches only, changed files
+   - SQL injection, feature flags, migrations, breaking changes, test coverage
+
+**Benefits:**
+- ✅ 4 parallel checks on every PR
+- 💬 Results posted as PR comments
 - 📊 Shows exactly what needs fixing
 - 🔄 Always uses latest checks from central repo
+- 🎯 NPI checks validate only new code
 
-**No maintenance required** - workflow references central repo.
+**No maintenance required** - workflow references `sre-standards@main`.
 
 ### Local Development
 
 Run checks before committing:
 
 ```bash
-# Quick check (30 seconds)
-make sre-check
+# Run ALL Top 5 checks (recommended)
+make sre-check-all
+
+# Or run individually:
+make sre-check            # SRE reliability
+make operability-check    # Operability  
+make observability-check  # Observability
+make npi-check            # NPI (feature branches only)
 
 # Check your version
 make sre-check-version
@@ -54,8 +75,8 @@ claude code
 
 ## Current SRE Status
 
-**Version**: 2.1.0
-**Status**: ❌ NOT PRODUCTION READY
+**Version**: 4.0.0 (Top 5 Patterns)
+**Status**: ❌ NOT PRODUCTION READY (Demo service with intentional issues)
 
 ### Known Issues (Intentional for Demo)
 
@@ -148,11 +169,14 @@ git push
 
 ## SRE Standards
 
-This service follows [sre-standards](https://github.com/ns-fazhar/sre-standards) v2.1.0.
+This service follows [sre-standards](https://github.com/ns-fazhar/sre-standards) v4.0.0 (Top 5 Patterns).
 
-For SRE teams: All checks are defined in the central repo. Update once, all services get it.
+**For SRE teams**: All checks are defined in the central repo. Update once, all services get it automatically via `@main` reference.
+
+**For developers**: Just commit and push - GitHub Actions runs all 4 check types automatically!
 
 ---
 
 **Maintained by**: Engineering Team
-**SRE Standards**: v2.1.0
+**SRE Standards**: v4.0.0 (Top 5 Patterns)
+**Stack**: Prometheus (metrics) + SUMO Logic (logging)
