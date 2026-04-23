@@ -7,15 +7,16 @@ on:
     branches: [main]
 
 jobs:
-  operability:
-    name: SRE Operability Check
-    # This uses the reusable workflow from central sre-standards repo
-    # ☝️ No need to copy/maintain scripts - always uses latest from central repo
+  sre-standard-checks:
+    name: SRE Standards
     permissions:
       contents: read
       pull-requests: write
-    uses: ns-fazhar/sre-standards/.github/workflows/sre-checks-reusable.yml@main
+
+    # Reference the central sre-standards repo
+    # ✅ Always pulls latest from @main - zero maintenance!
+    uses: ns-fazhar/sre-standards/.github/workflows/sre-standard-checks.yml@main
+
     with:
-      # Set to true to block PR merges on failures
+      # Set to true to BLOCK PR merges on critical issues
       fail_on_issues: false
-      severity: 'blocking'
