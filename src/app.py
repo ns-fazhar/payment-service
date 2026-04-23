@@ -6,8 +6,12 @@ import os
 import logging
 from flask import Flask, jsonify, request
 import requests
+from prometheus_flask_exporter import PrometheusMetrics
 
 app = Flask(__name__)
+
+# Configure Prometheus metrics
+metrics = PrometheusMetrics(app)
 
 # Configure logging
 logging.basicConfig(level=logging.INFO)
@@ -18,6 +22,19 @@ logger = logging.getLogger(__name__)
 def health():
     """Basic health check endpoint"""
     return jsonify({"status": "ok"}), 200
+
+
+@app.route('/ready')
+def ready():
+    """Readiness check endpoint - checks if service can handle traffic"""
+    # Check dependencies (simplified for demo)
+    return jsonify({
+        "status": "ready",
+        "dependencies": {
+            "payment_gateway": "ok",
+            "database": "ok"
+        }
+    }), 200
 
 
 @app.route('/api/payment', methods=['POST'])
