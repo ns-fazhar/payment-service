@@ -1,0 +1,71 @@
+name: SRE Top 5 Checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main]
+
+jobs:
+  sre-top5-checks:
+    name: SRE Top 5 Standards
+    permissions:
+      contents: read
+      pull-requests: write
+
+    # Reference the central sre-standards repo
+    # ✅ Always pulls latest from @main - zero maintenance!
+    uses: ns-fazhar/sre-standards/.github/workflows/sre-checks-top5-reusable.yml@main
+
+    with:
+      # Set to false for guidance mode (don't block merges)
+      # Set to true to enforce standards (block PRs with critical issues)
+      fail_on_issues: false
+
+      # Run NPI checks on feature branches (validates new features)
+      run_npi: true
+
+# ============================================================================
+# What Gets Checked on Every PR
+# ============================================================================
+
+# 🔧 SRE Checks (Reliability & Resilience) - ALL PRs, entire codebase
+#   ✓ HTTP Timeout Protection (BLOCKING)
+#   ✓ Circuit Breaker (BLOCKING)
+#   ✓ Resource Leak Prevention
+#   ✓ Retry with Exponential Backoff
+#   ✓ Health & Readiness Endpoints
+
+# ⚙️ Operability - ALL PRs, entire codebase
+#   ✓ No Hardcoded Secrets (CRITICAL)
+#   ✓ Graceful Shutdown
+#   ✓ Environment Variables Documented
+#   ✓ Dockerfile Present
+#   ✓ Configuration Validation
+
+# 📊 Observability - ALL PRs, entire codebase
+#   ✓ Prometheus Metrics Instrumentation
+#   ✓ Metrics Endpoint
+#   ✓ Central Logging to SUMO Logic
+#   ✓ Request Duration Tracking
+#   ✓ Request ID Propagation
+
+# 🚀 NPI (New Product Introduction) - FEATURE BRANCHES only, changed files
+#   ✓ SQL Injection Prevention (CRITICAL)
+#   ✓ Feature Flag Detection
+#   ✓ Database Migrations
+#   ✓ API Breaking Changes
+#   ✓ Test Coverage
+
+# ============================================================================
+# Local Testing Before Opening PR
+# ============================================================================
+
+# Run all checks locally:
+#   make sre-check-all
+
+# Or run individually:
+#   make sre-check          # SRE reliability checks
+#   make operability-check  # Operability checks
+#   make observability-check # Observability checks
+#   make npi-check          # NPI checks (on feature branch)
