@@ -11,11 +11,11 @@ This service:
 
 ## SRE Standards Integration
 
-This service uses the central [sre-standards](https://github.com/ns-fazhar/sre-standards) repository for automated Top 5 checks.
+This service uses the central [sre-standards](https://github.com/ns-fazhar/sre-standards) repository for automated checks.
 
 ### Automated Checks (GitHub Actions)
 
-Every PR automatically runs **4 types of checks**:
+Every PR automatically runs **3 types of checks**:
 
 1. **🔧 SRE Checks (Reliability & Resilience)** - All PRs, entire codebase
    - HTTP timeouts, circuit breakers, resource leaks, retries, health endpoints
@@ -26,15 +26,18 @@ Every PR automatically runs **4 types of checks**:
 3. **📊 Observability** - All PRs, entire codebase  
    - Prometheus metrics, SUMO logging, duration tracking, request IDs
 
-4. **🚀 NPI (New Product Introduction)** - Feature branches only, changed files
+**On-Demand Check:**
+
+4. **🚀 NPI (New Product Introduction)** - Run manually on feature branches
    - SQL injection, feature flags, migrations, breaking changes, test coverage
+   - Run via: `make npi-check` or GitHub Actions UI
 
 **Benefits:**
-- ✅ 4 parallel checks on every PR
+- ✅ 3 parallel checks on every PR
 - 💬 Results posted as PR comments
 - 📊 Shows exactly what needs fixing
 - 🔄 Always uses latest checks from central repo
-- 🎯 NPI checks validate only new code
+- 🎯 NPI validates new code on-demand
 
 **No maintenance required** - workflow references `sre-standards@main`.
 

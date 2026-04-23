@@ -7,15 +7,71 @@ on:
     branches: [main]
 
 jobs:
-  operability:
-    name: SRE Operability Check
-    # This uses the reusable workflow from central sre-standards repo
-    # ☝️ No need to copy/maintain scripts - always uses latest from central repo
+  sre-standard-checks:
+    name: SRE Standards
     permissions:
       contents: read
       pull-requests: write
-    uses: ns-fazhar/sre-standards/.github/workflows/sre-checks-reusable.yml@main
+
+    # Reference the central sre-standards repo
+    # ✅ Always pulls latest from @main - zero maintenance!
+    uses: ns-fazhar/sre-standards/.github/workflows/sre-standard-checks.yml@main
+
     with:
-      # Set to true to block PR merges on failures
+      # Set to false for guidance mode (don't block merges)
+      # Set to true to enforce standards (block PRs with critical issues)
       fail_on_issues: false
-      severity: 'blocking'
+
+# ============================================================================
+# What Gets Checked on Every PR (Automatic)
+# ============================================================================
+
+# 🔧 SRE Checks (Reliability & Resilience)
+#   ✓ HTTP Timeout Protection (BLOCKING)
+#   ✓ Circuit Breaker (BLOCKING)
+#   ✓ Resource Leak Prevention
+#   ✓ Retry with Exponential Backoff
+#   ✓ Health & Readiness Endpoints
+
+# ⚙️ Operability
+#   ✓ No Hardcoded Secrets (CRITICAL)
+#   ✓ Graceful Shutdown
+#   ✓ Environment Variables Documented
+#   ✓ Dockerfile Present
+#   ✓ Configuration Validation
+
+# 📊 Observability
+#   ✓ Prometheus Metrics Instrumentation
+#   ✓ Metrics Endpoint
+#   ✓ Central Logging to SUMO Logic
+#   ✓ Request Duration Tracking
+#   ✓ Request ID Propagation
+
+# ============================================================================
+# NPI Checks (On-Demand Only - Not Automatic)
+# ============================================================================
+
+# 🚀 NPI (New Product Introduction) - Run manually for feature validation
+#   ✓ SQL Injection Prevention (CRITICAL)
+#   ✓ Feature Flag Detection
+#   ✓ Database Migrations
+#   ✓ API Breaking Changes
+#   ✓ Test Coverage
+#
+# To run NPI checks on your feature branch:
+#   Local: make npi-check
+#   GitHub UI: Actions → NPI Checks → Run workflow
+#   CLI: gh workflow run npi-checks-manual.yml --ref feature/my-branch
+
+# ============================================================================
+# Local Testing
+# ============================================================================
+
+# Test all 3 automatic checks:
+#   make sre-check-all
+#
+# Test individually:
+#   make sre-check           # SRE reliability
+#   make operability-check   # Operability
+#   make observability-check # Observability
+#   make npi-check           # NPI (on-demand)
