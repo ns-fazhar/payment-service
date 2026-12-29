@@ -294,7 +294,8 @@ def check_deployment_strategy(root):
 
 # paths where findings are noise, not product code
 NOISE_PATH_RX = re.compile(
-    r"(^|/)(tests?|examples?|docs?|mocks?|fixtures?|node_modules|vendor|\.github)(/|_|$)|(_test\.go|test_[^/]*\.py|_test\.py)$",
+    r"(^|/)(tests?|examples?|docs?|mocks?|fixtures?|node_modules|vendor|\.github|\.sre-standards)(/|_|$)"
+    r"|(_test\.go|test_[^/]*\.py|_test\.py)$|sre_report\.py$",
     re.I)
 
 
@@ -887,7 +888,10 @@ def git_info(root):
             return subprocess.check_output(["git", "-C", root] + list(args), stderr=subprocess.DEVNULL).decode().strip()
         except Exception:
             return ""
-    return {"commit": run("rev-parse", "--short", "HEAD"), "branch": run("rev-parse", "--abbrev-ref", "HEAD")}
+    branch = run("rev-parse", "--abbrev-ref", "HEAD")
+    if branch == "HEAD" and os.environ.get("GITHUB_HEAD_REF"):
+        branch = os.environ["GITHUB_HEAD_REF"]  # PR merge checkout is detached
+    return {"commit": run("rev-parse", "--short", "HEAD"), "branch": branch}
 
 
 def run_repo(root, base=None):
