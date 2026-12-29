@@ -14,3 +14,7 @@ jobs:
       contents: read
       pull-requests: write
     uses: ns-fazhar/sre-standards/.github/workflows/sre-standards-report.yml@main
+    secrets:
+      # Optional: publish the report to central reporting (GitHub Pages dashboard).
+      # Skipped automatically when the secret is not set.
+      SRE_REPORT_TOKEN: ${{ secrets.SRE_REPORT_TOKEN }}
