@@ -66,6 +66,18 @@ def get_user(user_id):
     return jsonify({"user_id": user_id, "status": "active"}), 200
 
 
+@app.route('/api/payment/<payment_id>/receipt', methods=['GET'])
+def get_payment_receipt(payment_id):
+    """Get a rendered receipt for a payment (demo: intentional SRE gaps)"""
+    # Demo change for the SRE Standards PR report:
+    # - external call with no timeout (http_timeouts)
+    # - new endpoint with no test file (test_coverage)
+    response = requests.get(
+        f'https://payment-gateway.example.com/receipt/{payment_id}'
+    )
+    return jsonify(response.json()), response.status_code
+
+
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port)
