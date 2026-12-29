@@ -3,6 +3,8 @@ name: SRE Standards Report
 # Non-blocking, advisory gap report at PR time.
 # References the central sre-standards reusable workflow @main — zero-sync:
 # the report script always comes from the central repo, nothing is vendored here.
+# No secrets needed: the central collector pulls this run's `sre-standards-report`
+# artifact for the dashboard.
 
 on:
   pull_request:
@@ -14,7 +16,3 @@ jobs:
       contents: read
       pull-requests: write
     uses: ns-fazhar/sre-standards/.github/workflows/sre-standards-report.yml@main
-    secrets:
-      # Optional: publish the report to central reporting (GitHub Pages dashboard).
-      # Skipped automatically when the secret is not set.
-      SRE_REPORT_TOKEN: ${{ secrets.SRE_REPORT_TOKEN }}
