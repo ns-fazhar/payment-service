@@ -13,7 +13,17 @@ This service:
 
 This service uses the central [sre-standards](https://github.com/ns-fazhar/sre-standards) repository for automated checks.
 
-### Automated Checks (GitHub Actions)
+### SRE Standards Report (PR CI — recommended)
+
+Every PR runs the central reusable report workflow (`.github/workflows/sre-standards-report.yml`, one-line `uses:` reference to `sre-standards@main` — zero-sync, no secrets):
+
+- 29 repo checks + 3 diff checks against the SRE Standards (advisory, non-blocking)
+- **PR comment** with the gap report: score, severity, standard, evidence (`file:line`)
+- uploads a `sre-standards-report` artifact, which the central collector pulls for reporting:
+  - Dashboard: <https://ns-fazhar.github.io/sre-standards/>
+  - API: <https://ns-fazhar.github.io/sre-standards/api/reports.json>
+
+### Legacy: SRE Checks (GitHub Actions)
 
 Every PR automatically runs SRE operability checks:
 - ✅ Checks run on every PR

@@ -1,3 +1,5 @@
+> **Note (2026-12-29):** This guide covers the legacy pattern-framework checks. For the current commit-time gap report (SRE Standards Report workflow, PR comment, central dashboard/API), see the top of [README.md](README.md).
+
 # Payment Service - SRE Standards Demo Guide
 
 ## 🎯 Purpose
